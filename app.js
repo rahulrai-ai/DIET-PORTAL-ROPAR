@@ -295,7 +295,7 @@
       cardsEl.innerHTML = `<div class="card"><p class="muted">${
         state.scriptUrl
           ? 'No teachers match the current filters.'
-          : 'Click "Connect Sheet" in the top bar to load your 103 Ropar teachers from Google Sheets.'
+          : 'Open the Admin Portal tab to connect your Google Sheet URL and load the 103 Ropar teachers.'
       }</p></div>`;
       window._currentFilteredTeachers = [];
       return;
@@ -339,7 +339,7 @@
           <td><strong>${escapeHtml(t.id || t.token || '-')}</strong></td>
           <td>${escapeHtml((t.title ? t.title + ' ' : '') + (t.name || ''))}</td>
           <td>${escapeHtml([t.designation, t.department].filter(Boolean).join(' • '))}</td>
-          <td>${escapeHtml(t.organisation || '')}</td>
+          <td>${escapeHtml(t.organisation || '')} ${(t.organisations && t.organisations.length > 1) ? `<span class="tag" style="background:#dbeafe;color:#1e40af;margin-left:4px;">${t.organisations.length} Schools</span>` : ''}</td>
           <td>${escapeHtml([t.track, t.level, t.batch_index].filter(Boolean).join(' / '))}</td>
           <td>${escapeHtml(t.resource_centre || '-')}</td>
           <td><span class="badge-status ${/pending/i.test(t.status || '') ? 'pending' : ''}">${escapeHtml(t.status || 'Active')}</span></td>
@@ -484,7 +484,7 @@
         if (!groups.has(key)) groups.set(key, { ...loc, total: 0, verified: 0, tracks: new Set() });
         const g = groups.get(key);
         g.total++;
-        if (/verified|approved|active|completed/i.test(t.status || '')) g.verified++;
+        if (/verified|approved|active|completed|in-service/i.test(t.status || '')) g.verified++;
         if (t.track) g.tracks.add(t.track);
       });
 
@@ -506,7 +506,8 @@
         marker.bindPopup(`
           <strong>${escapeHtml(g.label)}</strong><br/>
           Teachers: <b>${g.total}</b> (Verified: ${g.verified})<br/>
-          Tracks: ${escapeHtml(Array.from(g.tracks).slice(0, 3).join(', ') || 'General')}
+          Tracks: ${escapeHtml(Array.from(g.tracks).slice(0, 3).join(', ') || 'General')}<br/>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="window._filterDirectoryByCentre('${escapeHtml(g.label).replace(/'/g, "\\'")}')">View in Directory &rarr;</button>
         `);
         marker.addTo(state.mapLayer);
         bounds.push([jitterLat, jitterLng]);
@@ -903,6 +904,15 @@
       a.click();
     });
   }
+
+  window._filterDirectoryByCentre = (label) => {
+    const dirBtn = document.querySelector('.nav-btn[data-tab="directory"]');
+    if (dirBtn) dirBtn.click();
+    if ($('#searchInput')) {
+      $('#searchInput').value = label;
+      renderDirectory();
+    }
+  };
 
   bindEvents();
   loadData();
