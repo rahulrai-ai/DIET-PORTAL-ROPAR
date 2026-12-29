@@ -28,25 +28,25 @@
     charts: {}
   };
 
-  // Known coordinates across Rupnagar (Ropar) District & Punjab for geographical mapping
+  // Coordinates across Rupnagar (Ropar) District blocks, towns & villages
   const LOCATION_COORDS = [
-    { keys: ['nielit', 'birla', 'bada phull', 'ropar campus'], name: 'NIELIT Ropar', lat: 30.9718, lng: 76.5378 },
-    { keys: ['diet ropar', 'diet rupnagar'], name: 'DIET Ropar', lat: 30.9661, lng: 76.5231 },
-    { keys: ['chamkaur'], name: 'Chamkaur Sahib', lat: 30.8926, lng: 76.4105 },
-    { keys: ['anandpur'], name: 'Anandpur Sahib', lat: 31.2356, lng: 76.4988 },
-    { keys: ['nangal'], name: 'Nangal', lat: 31.3831, lng: 76.3748 },
-    { keys: ['morinda'], name: 'Morinda', lat: 30.7908, lng: 76.4982 },
-    { keys: ['nurpur bedi', 'nurpurbedi'], name: 'Nurpur Bedi', lat: 31.1584, lng: 76.3821 },
-    { keys: ['kiratpur'], name: 'Kiratpur Sahib', lat: 31.1846, lng: 76.5716 },
-    { keys: ['bela'], name: 'Bela (Ropar)', lat: 31.0285, lng: 76.4252 },
-    { keys: ['ghanauli'], name: 'Ghanauli', lat: 31.0372, lng: 76.5825 },
-    { keys: ['kurali'], name: 'Kurali', lat: 30.8279, lng: 76.5754 },
-    { keys: ['kharar'], name: 'Kharar', lat: 30.7463, lng: 76.6468 },
-    { keys: ['mohali', 'sas nagar'], name: 'SAS Nagar (Mohali)', lat: 30.7046, lng: 76.7179 },
-    { keys: ['chandigarh'], name: 'Chandigarh', lat: 30.7333, lng: 76.7794 },
-    { keys: ['patiala'], name: 'Patiala', lat: 30.3398, lng: 76.3869 },
-    { keys: ['ludhiana'], name: 'Ludhiana', lat: 30.9010, lng: 75.8573 },
-    { keys: ['ropar', 'rupnagar'], name: 'Rupnagar (Ropar)', lat: 30.9664, lng: 76.5331 }
+    // Nangal / Bhakra / Kiratpur / Anandpur Sahib Belt (North Ropar)
+    { keys: ['nangal', 'shivalik', 'kotla power'], lat: 31.3831, lng: 76.3748 },
+    { keys: ['bhabhaur', 'bhallan', 'bassowal', 'dher', 'dubeta'], lat: 31.3280, lng: 76.3950 },
+    { keys: ['nangran', 'kalitran', 'mehandli', 'manakpur', 'samlah', 'sukhsal'], lat: 31.2850, lng: 76.4350 },
+    { keys: ['anandpur', 'agampur', 'lodhipur', 'jhinjri', 'jindbari', 'thaluh', 'kulgran', 'dasgrain', 'darauli', 'ghambirpur', 'rampur jhajer'], lat: 31.2356, lng: 76.4988 },
+    { keys: ['kiratpur', 'kangar', 'bhangal', 'khera kalmot', 'bhalian'], lat: 31.1846, lng: 76.5716 },
+    // Nurpur Bedi Belt (West-Central Ropar)
+    { keys: ['nurpur', 'abiana', 'bajrur', 'barwa', 'khad bathlore', 'bhauwal', 'chanauli', 'dhamana', 'garh bagga', 'jhaj', 'kalwan', 'kartarpur', 'mukari', 'takhatgarh', 'thana', 'tibba tapprian', 'chak karman', 'ghahi majra'], lat: 31.1584, lng: 76.3821 },
+    // Ghanauli / Bharatgarh / North-East Rupnagar
+    { keys: ['ghanauli', 'ghanaula', 'sainfalpur', 'purkhali', 'kotla nihang', 'laudi majra', 'malikpur', 'mianpur', 'naggal sirsa', 'singh', 'pirthipur', 'saskaur'], lat: 31.0450, lng: 76.5750 },
+    // Bela / Chamkaur Sahib Belt (South-West Ropar)
+    { keys: ['bela', 'chandpur bela', 'balamgarh', 'mandwara', 'behrampur', 'jhallian', 'chotti jhallian', 'chhota phool', 'balewal', 'attari', 'alowal'], lat: 31.0150, lng: 76.4250 },
+    { keys: ['chamkaur', 'hafizabad', 'barsalpur', 'bassi gujjran', 'bazidpur', 'kotla sarmukh', 'haripur', 'raipur', 'fasse', 'sandhuan', 'dalla', 'jindanpur', 'bhaku majra'], lat: 30.8926, lng: 76.4105 },
+    // Morinda Belt (South Ropar)
+    { keys: ['morinda', 'marauli', 'boor majra', 'chatamali', 'dhanauri', 'dhangrali', 'dumna', 'kalaran', 'lutheri', 'rattangarh', 'tajpur', 'salempur', 'manku majra', 'kheri salabatpur', 'kishanpura', 'dugri', 'gardlay', 'goslan'], lat: 30.7908, lng: 76.4982 },
+    // Rupnagar City & Surroundings
+    { keys: ['ropar', 'rupnagar', 'roopnagar', 'boys ropar', 'ropar girls', 'nielit', 'diet'], lat: 30.9664, lng: 76.5331 }
   ];
 
   // --- Helpers ---
@@ -393,15 +393,26 @@
     $('#teacherModal').classList.remove('hidden');
   }
 
+  function hashCode(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) - h) + str.charCodeAt(i);
+      h |= 0;
+    }
+    return Math.abs(h);
+  }
+
   function resolveTeacherLocation(t) {
-    const text = [t.resource_centre, t.institute_address, t.organisation, t.district]
+    const school = String(t.school_name || t.organisation || '').trim();
+    const text = [school, t.institute_address, t.district, t.resource_centre]
       .filter(Boolean).join(' ').toLowerCase();
+
     for (const loc of LOCATION_COORDS) {
       if (loc.keys.some(k => text.includes(k))) {
-        return { label: t.resource_centre || loc.name, lat: loc.lat, lng: loc.lng };
+        return { label: school || loc.keys[0], lat: loc.lat, lng: loc.lng };
       }
     }
-    return { label: t.resource_centre || t.district || 'Rupnagar (Ropar)', lat: 30.9664, lng: 76.5331 };
+    return { label: school || t.district || 'Rupnagar (Ropar)', lat: 30.9664, lng: 76.5331 };
   }
 
   function destroyChart(id) {
@@ -452,40 +463,41 @@
       const groups = new Map();
       data.forEach(t => {
         const loc = resolveTeacherLocation(t);
-        const key = `${loc.label}|${loc.lat.toFixed(3)}|${loc.lng.toFixed(3)}`;
-        if (!groups.has(key)) groups.set(key, { ...loc, total: 0, verified: 0, tracks: new Set() });
+        const key = loc.label.toUpperCase();
+        if (!groups.has(key)) groups.set(key, { ...loc, total: 0, teachers: [], batches: new Set() });
         const g = groups.get(key);
         g.total++;
-        if (/verified|approved|active|completed|in-service/i.test(t.status || '')) g.verified++;
-        if (t.track) g.tracks.add(t.track);
+        if (t.name) g.teachers.push(t.name);
+        if (t.batch_index) g.batches.add(t.batch_index);
       });
 
       const bounds = [];
-      let idx = 0;
       groups.forEach(g => {
-        // Slight offset if multiple centres share exact coordinates
-        const jitterLat = g.lat + ((idx % 3) - 1) * 0.004;
-        const jitterLng = g.lng + (Math.floor(idx / 3) % 3 - 1) * 0.004;
-        idx++;
-        const radius = Math.min(26, Math.max(8, 6 + Math.sqrt(g.total) * 3));
-        const marker = L.circleMarker([jitterLat, jitterLng], {
+        // Deterministic spread around block/village center so every attended school is visible
+        const h = hashCode(g.label);
+        const angle = (h % 360) * (Math.PI / 180);
+        const dist = 0.006 + ((h % 17) * 0.0018);
+        const lat = g.lat + Math.sin(angle) * dist;
+        const lng = g.lng + Math.cos(angle) * dist;
+        const radius = Math.min(18, Math.max(6, 5 + Math.sqrt(g.total) * 2.5));
+        const marker = L.circleMarker([lat, lng], {
           radius,
           color: '#1e40af',
           weight: 2,
-          fillColor: '#1d4ed8',
-          fillOpacity: 0.65
+          fillColor: '#2563eb',
+          fillOpacity: 0.72
         });
         marker.bindPopup(`
           <strong>${escapeHtml(g.label)}</strong><br/>
-          Teachers: <b>${g.total}</b> (Verified: ${g.verified})<br/>
-          Tracks: ${escapeHtml(Array.from(g.tracks).slice(0, 3).join(', ') || 'General')}<br/>
+          Faculty: ${escapeHtml(g.teachers.join(', ') || '-')}<br/>
+          Batch: ${escapeHtml(Array.from(g.batches).join(', ') || '-')}<br/>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="window._filterDirectoryByCentre('${escapeHtml(g.label).replace(/'/g, "\\'")}')">View in Directory &rarr;</button>
         `);
         marker.addTo(state.mapLayer);
-        bounds.push([jitterLat, jitterLng]);
+        bounds.push([lat, lng]);
       });
 
-      $('#mapCountLabel').textContent = `${groups.size} location${groups.size === 1 ? '' : 's'} mapped`;
+      $('#mapCountLabel').textContent = `${groups.size} attended school${groups.size === 1 ? '' : 's'} mapped across District Rupnagar`;
       if (bounds.length > 1) {
         state.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
       }
