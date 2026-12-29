@@ -101,7 +101,15 @@
     const byKey = new Map();
     const order = [];
 
-    rawList.forEach((row, idx) => {
+    rawList.forEach((origRow, idx) => {
+      // Normalize new Master sheet columns (school_name, mob_no, old_token) to portal fields
+      const row = Object.assign({}, origRow, {
+        organisation: origRow.organisation || origRow.school_name || '',
+        contact: origRow.contact || origRow.mob_no || '',
+        token: origRow.token || origRow.old_token || '',
+        track: origRow.track || (origRow.day1_status ? `Day 1: ${origRow.day1_status}` : 'ICT Training')
+      });
+
       const rawAad = String(row.aadhar || '').trim();
       const rawMob = String(row.contact || '').trim();
       const aadharDigits = /e\+/i.test(rawAad) ? '' : rawAad.replace(/\D/g, '');
@@ -204,6 +212,17 @@
       if (!json.ok) throw new Error(json.error || 'Failed to load from Google Sheet');
 
       state.teachers = consolidateTeachers(json.teachers || []);
+      if (json.settings) {
+        if (json.settings.PORTAL_TITLE && $('.inst-title-center h1')) {
+          $('.inst-title-center h1').textContent = json.settings.PORTAL_TITLE;
+        }
+        if (json.settings.PUBLIC_NOTICE && $('.inst-sub')) {
+          $('.inst-sub').textContent = json.settings.PUBLIC_NOTICE;
+        }
+        if (json.settings.TARGET_TEACHERS && $('.stat-pill-dark .stat-val')) {
+          $('.stat-pill-dark .stat-val').textContent = json.settings.TARGET_TEACHERS;
+        }
+      }
       if (pill) { pill.textContent = 'Live Google Sheet'; pill.className = 'status-pill live'; }
       renderAll();
     } catch (err) {
