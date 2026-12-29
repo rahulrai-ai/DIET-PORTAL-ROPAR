@@ -31,22 +31,22 @@
   // Coordinates across Rupnagar (Ropar) District blocks, towns & villages
   const LOCATION_COORDS = [
     // Nangal / Bhakra / Kiratpur / Anandpur Sahib Belt (North Ropar)
-    { keys: ['nangal', 'shivalik', 'kotla power'], lat: 31.3831, lng: 76.3748 },
-    { keys: ['bhabhaur', 'bhallan', 'bassowal', 'dher', 'dubeta'], lat: 31.3280, lng: 76.3950 },
-    { keys: ['nangran', 'kalitran', 'mehandli', 'manakpur', 'samlah', 'sukhsal'], lat: 31.2850, lng: 76.4350 },
-    { keys: ['anandpur', 'agampur', 'lodhipur', 'jhinjri', 'jindbari', 'thaluh', 'kulgran', 'dasgrain', 'darauli', 'ghambirpur', 'rampur jhajer'], lat: 31.2356, lng: 76.4988 },
-    { keys: ['kiratpur', 'kangar', 'bhangal', 'khera kalmot', 'bhalian'], lat: 31.1846, lng: 76.5716 },
+    { block: 'Nangal', keys: ['nangal', 'shivalik', 'kotla power'], lat: 31.3831, lng: 76.3748 },
+    { block: 'Nangal', keys: ['bhabhaur', 'bhallan', 'bassowal', 'dher', 'dubeta'], lat: 31.3280, lng: 76.3950 },
+    { block: 'Anandpur Sahib', keys: ['nangran', 'kalitran', 'mehandli', 'manakpur', 'samlah', 'sukhsal'], lat: 31.2850, lng: 76.4350 },
+    { block: 'Anandpur Sahib', keys: ['anandpur', 'agampur', 'lodhipur', 'jhinjri', 'jindbari', 'thaluh', 'kulgran', 'dasgrain', 'darauli', 'ghambirpur', 'rampur jhajer'], lat: 31.2356, lng: 76.4988 },
+    { block: 'Kiratpur Sahib', keys: ['kiratpur', 'kangar', 'bhangal', 'khera kalmot', 'bhalian'], lat: 31.1846, lng: 76.5716 },
     // Nurpur Bedi Belt (West-Central Ropar)
-    { keys: ['nurpur', 'abiana', 'bajrur', 'barwa', 'khad bathlore', 'bhauwal', 'chanauli', 'dhamana', 'garh bagga', 'jhaj', 'kalwan', 'kartarpur', 'mukari', 'takhatgarh', 'thana', 'tibba tapprian', 'chak karman', 'ghahi majra'], lat: 31.1584, lng: 76.3821 },
+    { block: 'Nurpur Bedi', keys: ['nurpur', 'abiana', 'bajrur', 'barwa', 'khad bathlore', 'bhauwal', 'chanauli', 'dhamana', 'garh bagga', 'jhaj', 'kalwan', 'kartarpur', 'mukari', 'takhatgarh', 'thana', 'tibba tapprian', 'chak karman', 'ghahi majra'], lat: 31.1584, lng: 76.3821 },
     // Ghanauli / Bharatgarh / North-East Rupnagar
-    { keys: ['ghanauli', 'ghanaula', 'sainfalpur', 'purkhali', 'kotla nihang', 'laudi majra', 'malikpur', 'mianpur', 'naggal sirsa', 'singh', 'pirthipur', 'saskaur'], lat: 31.0450, lng: 76.5750 },
+    { block: 'Ghanauli', keys: ['ghanauli', 'ghanaula', 'sainfalpur', 'purkhali', 'kotla nihang', 'laudi majra', 'malikpur', 'mianpur', 'naggal sirsa', 'singh', 'pirthipur', 'saskaur'], lat: 31.0450, lng: 76.5750 },
     // Bela / Chamkaur Sahib Belt (South-West Ropar)
-    { keys: ['bela', 'chandpur bela', 'balamgarh', 'mandwara', 'behrampur', 'jhallian', 'chotti jhallian', 'chhota phool', 'balewal', 'attari', 'alowal'], lat: 31.0150, lng: 76.4250 },
-    { keys: ['chamkaur', 'hafizabad', 'barsalpur', 'bassi gujjran', 'bazidpur', 'kotla sarmukh', 'haripur', 'raipur', 'fasse', 'sandhuan', 'dalla', 'jindanpur', 'bhaku majra'], lat: 30.8926, lng: 76.4105 },
+    { block: 'Bela', keys: ['bela', 'chandpur bela', 'balamgarh', 'mandwara', 'behrampur', 'jhallian', 'chotti jhallian', 'chhota phool', 'balewal', 'attari', 'alowal'], lat: 31.0150, lng: 76.4250 },
+    { block: 'Chamkaur Sahib', keys: ['chamkaur', 'hafizabad', 'barsalpur', 'bassi gujjran', 'bazidpur', 'kotla sarmukh', 'haripur', 'raipur', 'fasse', 'sandhuan', 'dalla', 'jindanpur', 'bhaku majra'], lat: 30.8926, lng: 76.4105 },
     // Morinda Belt (South Ropar)
-    { keys: ['morinda', 'marauli', 'boor majra', 'chatamali', 'dhanauri', 'dhangrali', 'dumna', 'kalaran', 'lutheri', 'rattangarh', 'tajpur', 'salempur', 'manku majra', 'kheri salabatpur', 'kishanpura', 'dugri', 'gardlay', 'goslan'], lat: 30.7908, lng: 76.4982 },
+    { block: 'Morinda', keys: ['morinda', 'marauli', 'boor majra', 'chatamali', 'dhanauri', 'dhangrali', 'dumna', 'kalaran', 'lutheri', 'rattangarh', 'tajpur', 'salempur', 'manku majra', 'kheri salabatpur', 'kishanpura', 'dugri', 'gardlay', 'goslan'], lat: 30.7908, lng: 76.4982 },
     // Rupnagar City & Surroundings
-    { keys: ['ropar', 'rupnagar', 'roopnagar', 'boys ropar', 'ropar girls', 'nielit', 'diet'], lat: 30.9664, lng: 76.5331 }
+    { block: 'Rupnagar', keys: ['ropar', 'rupnagar', 'roopnagar', 'boys ropar', 'ropar girls', 'nielit', 'diet'], lat: 30.9664, lng: 76.5331 }
   ];
 
   // --- Helpers ---
@@ -224,6 +224,15 @@
     fillSelect('#filterStatus', 'status', 'All Statuses');
     fillSelect('#dashFilterBatch', 'batch_index', 'All Batches');
     fillSelect('#dashFilterTrack', 'track', 'All Tracks');
+
+    const blockSel = $('#dashFilterBlock');
+    if (blockSel) {
+      const prevB = blockSel.value;
+      const blocks = Array.from(new Set(state.teachers.map(t => resolveTeacherLocation(t).block))).sort();
+      blockSel.innerHTML = '<option value="">All Blocks</option>' +
+        blocks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+      if (blocks.includes(prevB)) blockSel.value = prevB;
+    }
   }
 
   function getFilteredTeachers() {
@@ -384,6 +393,25 @@
           ${teacher.whatsapp_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.whatsapp_link)}" target="_blank" rel="noopener">WhatsApp Group</a>` : ''}
           ${teacher.google_form_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.google_form_link)}" target="_blank" rel="noopener">Submission Form</a>` : ''}
         </div>
+        <div class="profile-section">
+          <h4>Quick Admin Edit</h4>
+          <form id="modalQuickEditForm" class="stack-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <select id="modalEditStatus" class="select">
+                ${Array.from(new Set([teacher.status || '', 'In-service', 'Verified', 'Approved', 'Pending', 'Completed', 'Inactive'].filter(Boolean))).map(st =>
+                  `<option value="${escapeHtml(st)}" ${(teacher.status || '') === st ? 'selected' : ''}>${escapeHtml(st)}</option>`
+                ).join('')}
+              </select>
+              <select id="modalEditBatch" class="select">
+                ${['Batch 1', 'Batch 2', 'Batch 3'].map(b =>
+                  `<option value="${b}" ${(teacher.batch_index || '') === b ? 'selected' : ''}>${b}</option>`
+                ).join('')}
+              </select>
+            </div>
+            <input type="text" id="modalEditNotes" class="input" placeholder="Admin notes..." value="${escapeHtml(teacher.admin_notes || '')}" />
+            <button type="submit" class="btn btn-primary btn-sm">Save Changes to Sheet</button>
+          </form>
+        </div>
       ` : `
         <div class="profile-section">
           <p class="muted" style="margin:0;">Certificate, contact details, and private links are visible only after Admin login.</p>
@@ -391,6 +419,34 @@
       `}
     `;
     $('#teacherModal').classList.remove('hidden');
+
+    const qForm = $('#modalQuickEditForm');
+    if (qForm) {
+      qForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const updates = {
+          status: $('#modalEditStatus').value,
+          batch_index: $('#modalEditBatch').value,
+          admin_notes: $('#modalEditNotes').value.trim()
+        };
+        try {
+          const res = await postToScript({
+            pin: state.adminPin,
+            action: 'updateTeacher',
+            id: teacher.id || '',
+            token: teacher.token || '',
+            updates
+          });
+          if (!res.ok) throw new Error(res.error || 'Update failed');
+          Object.assign(teacher, updates);
+          renderAll();
+          showToast('Saved to Google Sheet!');
+          $('#teacherModal').classList.add('hidden');
+        } catch (err) {
+          showToast('Error: ' + err.message);
+        }
+      });
+    }
   }
 
   function hashCode(str) {
@@ -409,10 +465,10 @@
 
     for (const loc of LOCATION_COORDS) {
       if (loc.keys.some(k => text.includes(k))) {
-        return { label: school || loc.keys[0], lat: loc.lat, lng: loc.lng };
+        return { label: school || loc.block, block: loc.block, lat: loc.lat, lng: loc.lng };
       }
     }
-    return { label: school || t.district || 'Rupnagar (Ropar)', lat: 30.9664, lng: 76.5331 };
+    return { label: school || t.district || 'Rupnagar (Ropar)', block: 'Rupnagar', lat: 30.9664, lng: 76.5331 };
   }
 
   function destroyChart(id) {
@@ -424,10 +480,12 @@
 
   function renderInsights() {
     const batchFilter = $('#dashFilterBatch')?.value || '';
+    const blockFilter = $('#dashFilterBlock')?.value || '';
     const trackFilter = $('#dashFilterTrack')?.value || '';
 
     const data = state.teachers.filter(t => {
       if (batchFilter && String(t.batch_index || '') !== batchFilter) return false;
+      if (blockFilter && resolveTeacherLocation(t).block !== blockFilter) return false;
       if (trackFilter && String(t.track || '') !== trackFilter) return false;
       return true;
     });
@@ -472,6 +530,8 @@
       });
 
       const bounds = [];
+      window._mapMarkersBySchool = {};
+      const schoolNames = [];
       groups.forEach(g => {
         // Deterministic spread around block/village center so every attended school is visible
         const h = hashCode(g.label);
@@ -489,13 +549,22 @@
         });
         marker.bindPopup(`
           <strong>${escapeHtml(g.label)}</strong><br/>
+          Block: ${escapeHtml(g.block)}<br/>
           Faculty: ${escapeHtml(g.teachers.join(', ') || '-')}<br/>
           Batch: ${escapeHtml(Array.from(g.batches).join(', ') || '-')}<br/>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="window._filterDirectoryByCentre('${escapeHtml(g.label).replace(/'/g, "\\'")}')">View in Directory &rarr;</button>
         `);
         marker.addTo(state.mapLayer);
+        window._mapMarkersBySchool[g.label] = { marker, lat, lng };
+        schoolNames.push(g.label);
         bounds.push([lat, lng]);
       });
+
+      const schoolSel = $('#mapSchoolSelect');
+      if (schoolSel) {
+        schoolSel.innerHTML = '<option value="">Locate a school on map...</option>' +
+          schoolNames.sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      }
 
       $('#mapCountLabel').textContent = `${groups.size} attended school${groups.size === 1 ? '' : 's'} mapped across District Rupnagar`;
       if (bounds.length > 1) {
@@ -712,13 +781,21 @@
       });
     });
 
-    ['#dashFilterBatch', '#dashFilterTrack'].forEach(sel => {
-      $(sel).addEventListener('change', renderInsights);
+    ['#dashFilterBatch', '#dashFilterBlock', '#dashFilterTrack'].forEach(sel => {
+      $(sel)?.addEventListener('change', renderInsights);
     });
     $('#dashResetBtn').addEventListener('click', () => {
       $('#dashFilterBatch').value = '';
+      if ($('#dashFilterBlock')) $('#dashFilterBlock').value = '';
       $('#dashFilterTrack').value = '';
       renderInsights();
+    });
+    $('#mapSchoolSelect')?.addEventListener('change', (e) => {
+      const target = (window._mapMarkersBySchool || {})[e.target.value];
+      if (target && state.map) {
+        state.map.setView([target.lat, target.lng], 14, { animate: true });
+        target.marker.openPopup();
+      }
     });
 
     $$('[data-jump]').forEach(btn => {

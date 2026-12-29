@@ -46,6 +46,7 @@
       <!-- Centered Filter Pills -->
       <div class="center-filters">
         <select id="dashFilterBatch" class="pill-select"><option value="">All Batches</option></select>
+        <select id="dashFilterBlock" class="pill-select"><option value="">All Blocks</option></select>
         <select id="dashFilterTrack" class="pill-select"><option value="">All Tracks</option></select>
         <button id="dashResetBtn" class="btn btn-outline btn-sm">Reset</button>
       </div>
@@ -83,8 +84,11 @@
       <div class="dash-main-grid">
         <!-- Left: Geographical Map -->
         <div class="card map-panel">
-          <div class="panel-header-row">
+          <div class="panel-header-row" style="align-items:center;flex-wrap:wrap;">
             <h3 class="panel-title">RUPNAGAR (ROPAR) MAP</h3>
+            <select id="mapSchoolSelect" class="select" style="width:auto;min-width:210px;padding:5px 10px;font-size:0.8rem;">
+              <option value="">Locate a school on map...</option>
+            </select>
             <div class="map-stat-badges">
               <div class="stat-pill-light">
                 <span class="stat-val" id="mapAttendedVal">0</span>
