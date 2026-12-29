@@ -764,6 +764,31 @@
       loadData();
     });
 
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (isLocalHost && $('#pushGithubBtn')) {
+      $('#pushGithubBtn').classList.remove('hidden');
+      $('#pushGithubBtn').addEventListener('click', async () => {
+        const btn = $('#pushGithubBtn');
+        btn.disabled = true;
+        btn.textContent = 'Pushing...';
+        try {
+          const res = await fetch('/api/git-push', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: 'Update portal via local Admin' })
+          });
+          const data = await res.json().catch(() => ({ ok: false, error: 'Start local_server.py (or start-portal.bat) for 1-click GitHub push.' }));
+          if (!res.ok || !data.ok) throw new Error(data.error || 'Push failed');
+          showToast('Pushed to GitHub!');
+        } catch (err) {
+          showToast('GitHub push error: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Push to GitHub';
+        }
+      });
+    }
+
     $('#quickFetchForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const url = $('#quickSheetUrlInput').value.trim();
