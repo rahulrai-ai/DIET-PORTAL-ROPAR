@@ -15,7 +15,11 @@ const CONFIG = {
   TEACHERS_SHEET: 'Teachers',
   ADMIN_SHEET: 'Admin_Settings',
   DEFAULT_ADMIN_PIN: 'CHANGE_ME', // Overridden by Admin_Settings tab -> ADMIN_PIN
-  PUBLIC_HIDDEN_FIELDS: ['mob_no', 'contact', 'aadhar', 'dob']
+  PUBLIC_HIDDEN_FIELDS: [
+    'mob_no', 'contact', 'aadhar', 'dob',
+    'email', 'institute_email', 'institute_contact',
+    'pdf_url', 'sign_url', 'whatsapp_link', 'google_form_link', 'admin_notes'
+  ]
 };
 
 function onOpen() {

@@ -353,7 +353,8 @@
         <div class="kv-grid">
           <div><strong>Highest Qual:</strong> ${escapeHtml(teacher.highest_qual || '-')}</div>
           <div><strong>District / State:</strong> ${escapeHtml(teacher.district || 'Rupnagar')}, ${escapeHtml(teacher.native_state || 'Punjab')}</div>
-          <div><strong>Institute Email:</strong> ${escapeHtml(teacher.institute_email || teacher.email || '-')}</div>
+          ${state.isAdmin ? `<div><strong>Email:</strong> ${escapeHtml(teacher.institute_email || teacher.email || '-')}</div>` : ''}
+          ${state.isAdmin ? `<div><strong>Mobile:</strong> ${escapeHtml(teacher.mob_no || teacher.contact || '-')}</div>` : ''}
           <div><strong>Institute Address:</strong> ${escapeHtml(teacher.institute_address || '-')}</div>
         </div>
       </div>
@@ -376,11 +377,18 @@
           <p class="muted">${escapeHtml(teacher.prev_fsp || '')} ${escapeHtml(teacher.prev_fsp_details || '')}</p>
         </div>` : ''}
 
-      <div class="profile-section" style="display:flex;gap:10px;flex-wrap:wrap;">
-        ${teacher.pdf_url ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(teacher.pdf_url)}" target="_blank" rel="noopener">View PDF / Certificate</a>` : ''}
-        ${teacher.whatsapp_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.whatsapp_link)}" target="_blank" rel="noopener">WhatsApp Group</a>` : ''}
-        ${teacher.google_form_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.google_form_link)}" target="_blank" rel="noopener">Submission Form</a>` : ''}
-      </div>
+      ${state.isAdmin ? `
+        <div class="profile-section" style="display:flex;gap:10px;flex-wrap:wrap;">
+          ${teacher.pdf_url ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(teacher.pdf_url)}" target="_blank" rel="noopener">View PDF / Certificate</a>` : ''}
+          ${teacher.sign_url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.sign_url)}" target="_blank" rel="noopener">View Signature</a>` : ''}
+          ${teacher.whatsapp_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.whatsapp_link)}" target="_blank" rel="noopener">WhatsApp Group</a>` : ''}
+          ${teacher.google_form_link ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(teacher.google_form_link)}" target="_blank" rel="noopener">Submission Form</a>` : ''}
+        </div>
+      ` : `
+        <div class="profile-section">
+          <p class="muted" style="margin:0;">Certificate, contact details, and private links are visible only after Admin login.</p>
+        </div>
+      `}
     `;
     $('#teacherModal').classList.remove('hidden');
   }
