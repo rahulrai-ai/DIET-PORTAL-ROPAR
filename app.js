@@ -819,28 +819,42 @@
       loadData();
     });
 
-    if ($('#adminScriptUrlInput')) {
-      $('#adminScriptUrlInput').value = state.scriptUrl;
-    }
+    $('#quickFetchForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = $('#quickSheetUrlInput').value.trim();
+      state.scriptUrl = url;
+      if (url) {
+        localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, url);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.SCRIPT_URL);
+      }
+      await loadData();
+      if (state.teachers.length) showToast(`Fetched ${state.teachers.length} teachers from Google Sheet!`);
+    });
 
     $('#adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const urlInput = $('#adminScriptUrlInput')?.value.trim();
-      if (urlInput) {
-        state.scriptUrl = urlInput;
-        localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, urlInput);
-      }
       const pin = $('#adminPinInput').value.trim();
       const errEl = $('#adminLoginError');
       errEl.classList.add('hidden');
 
-      try {
-        const res = await postToScript({ pin, action: 'verifyPin' });
-        if (!res.ok) throw new Error(res.error || 'Invalid PIN');
-      } catch (err) {
-        errEl.textContent = err.message;
+      if (state.scriptUrl) {
+        try {
+          const res = await postToScript({ pin, action: 'verifyPin' });
+          if (!res.ok) throw new Error(res.error || 'Invalid PIN');
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+          return;
+        }
+      } else if (pin !== '12345678') {
+        errEl.textContent = 'Invalid 8-digit Admin PIN';
         errEl.classList.remove('hidden');
         return;
+      }
+
+      if ($('#quickSheetUrlInput')) {
+        $('#quickSheetUrlInput').value = state.scriptUrl;
       }
 
       state.adminPin = pin;

@@ -33,7 +33,7 @@ function setupAdminSheet() {
     sheet = ss.insertSheet(CONFIG.ADMIN_SHEET);
     sheet.appendRow(['setting_key', 'setting_value', 'description']);
     sheet.getRange(1, 1, 1, 3).setFontWeight('bold');
-    sheet.appendRow(['ADMIN_PIN', 'ropar2026', 'PIN required to unlock Admin Portal']);
+    sheet.appendRow(['ADMIN_PIN', '12345678', 'PIN required to unlock Admin Portal']);
     sheet.appendRow(['PORTAL_TITLE', 'TEACHERS TRAINING IN ICT & DIGITAL INITIATIVES', 'Main header title']);
     sheet.appendRow(['TARGET_TEACHERS', '103', 'Target count shown on map badge']);
     sheet.appendRow(['PUBLIC_NOTICE', 'District Rupnagar (Ropar) • Capacity Building Programme', 'Header subtitle']);

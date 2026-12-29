@@ -195,16 +195,10 @@
     <section id="tab-admin" class="tab-panel">
       <div id="adminLoginBox" class="admin-login-card">
         <h2>Admin Portal Access</h2>
-        <p class="muted">
-          Enter your Google Apps Script Web App URL and Admin PIN to connect the live sheet,
-          unlock full teacher records, and update statuses.
-        </p>
-        <form id="adminLoginForm" class="stack-form" style="margin-top:14px;">
-          <input type="url" id="adminScriptUrlInput" class="input" placeholder="Apps Script Web App URL (https://script.google.com/macros/s/.../exec)" />
-          <div class="admin-login-form" style="margin-top:0;">
-            <input type="password" id="adminPinInput" class="input" placeholder="Enter Admin PIN" required />
-            <button type="submit" class="btn btn-primary">Unlock Admin</button>
-          </div>
+        <p class="muted">Enter your 8-digit Admin PIN to unlock Sheet URL connection, CSV upload, and teacher status management.</p>
+        <form id="adminLoginForm" class="admin-login-form">
+          <input type="password" id="adminPinInput" class="input" placeholder="Enter 8-digit Admin PIN" maxlength="16" required />
+          <button type="submit" class="btn btn-primary">Unlock Admin</button>
         </form>
         <div id="adminLoginError" class="error-text hidden"></div>
       </div>
@@ -228,6 +222,14 @@
         </div>
 
         <div class="admin-grid">
+          <div class="card">
+            <h3>Paste Google Sheet Apps Script URL &amp; Fetch List</h3>
+            <form id="quickFetchForm" class="admin-login-form" style="margin-top:8px;">
+              <input type="url" id="quickSheetUrlInput" class="input" placeholder="Paste https://script.google.com/macros/s/.../exec URL here" />
+              <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Fetch List</button>
+            </form>
+          </div>
+
           <div class="card">
             <h3>Teacher Records &amp; Status Manager</h3>
             <input type="search" id="adminSearchInput" class="input mb-12" placeholder="Filter teachers by name, ID, contact, status..." />
