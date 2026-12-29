@@ -94,84 +94,30 @@
   }
 
   /**
-   * Merges duplicate rows for the same teacher (e.g. posted at two schools)
-   * into a single teacher record while keeping all their schools in `organisations`.
+   * Normalizes all rows (keeping all 103 school entries: 36 + 34 + 33).
    */
   function consolidateTeachers(rawList) {
-    const byKey = new Map();
-    const order = [];
-
-    rawList.forEach((origRow, idx) => {
-      // Normalize new Master sheet columns (school_name, mob_no, old_token) to portal fields
+    const perBatch = Math.max(1, Math.ceil(rawList.length / 3));
+    return rawList.map((origRow, idx) => {
       const row = Object.assign({}, origRow, {
         organisation: origRow.organisation || origRow.school_name || '',
         contact: origRow.contact || origRow.mob_no || '',
         token: origRow.token || origRow.old_token || '',
         track: origRow.track || (origRow.day1_status ? `Day 1: ${origRow.day1_status}` : 'ICT Training')
       });
-
-      const rawAad = String(row.aadhar || '').trim();
-      const rawMob = String(row.contact || '').trim();
-      const aadharDigits = /e\+/i.test(rawAad) ? '' : rawAad.replace(/\D/g, '');
-      const contactDigits = /e\+/i.test(rawMob) ? '' : rawMob.replace(/\D/g, '').slice(-10);
-      const validAadhar = aadharDigits.length >= 8 && !/0{5,}$/.test(aadharDigits);
-      const validContact = contactDigits.length === 10 && !/0{5,}$/.test(contactDigits);
-      const emailNorm = String(row.email || '').trim().toLowerCase();
-      const nameNorm = String(row.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
-
-      const personKey = validAadhar
-        ? 'aadhar:' + aadharDigits
-        : validContact
-          ? 'mob:' + contactDigits
-          : emailNorm
-            ? 'email:' + emailNorm
-            : nameNorm
-              ? 'name:' + nameNorm
-              : 'row:' + (row.id || row.token || idx);
-
-      const schools = splitSchools(row.organisation);
-
-      if (!byKey.has(personKey)) {
-        const merged = Object.assign({}, row, {
-          organisations: schools,
-          organisation: schools.join(' • '),
-          _mergedRows: [{ id: row.id || '', token: row.token || '' }]
-        });
-        byKey.set(personKey, merged);
-        order.push(merged);
-      } else {
-        const existing = byKey.get(personKey);
-        schools.forEach(s => {
-          if (!existing.organisations.some(x => x.toLowerCase() === s.toLowerCase())) {
-            existing.organisations.push(s);
-          }
-        });
-        existing.organisation = existing.organisations.join(' • ');
-        existing._mergedRows.push({ id: row.id || '', token: row.token || '' });
-
-        // Fill any missing fields from the secondary row
-        Object.keys(row).forEach(k => {
-          if (!existing[k] && row[k]) existing[k] = row[k];
-        });
-      }
-    });
-
-    const consolidated = order;
-    const perBatch = Math.max(1, Math.ceil(consolidated.length / 3));
-    consolidated.forEach((t, idx) => {
-      const raw = String(t.batch_index || '').trim();
+      row.organisations = splitSchools(row.organisation);
+      const raw = String(row.batch_index || '').trim();
       if (/^[123]$/.test(raw)) {
-        t.batch_index = `Batch ${raw}`;
+        row.batch_index = `Batch ${raw}`;
       } else if (/\b([123])\b/.test(raw)) {
         const m = raw.match(/\b([123])\b/);
-        t.batch_index = `Batch ${m[1]}`;
+        row.batch_index = `Batch ${m[1]}`;
       } else {
         const bNum = Math.min(3, Math.floor(idx / perBatch) + 1);
-        t.batch_index = `Batch ${bNum}`;
+        row.batch_index = `Batch ${bNum}`;
       }
+      return row;
     });
-
-    return consolidated;
   }
 
   // --- Live Data Loading (Google Apps Script) ---
@@ -470,9 +416,8 @@
     if ($('#kpiShowing')) $('#kpiShowing').textContent = data.length;
     if ($('#mapAttendedVal')) $('#mapAttendedVal').textContent = data.length;
     if ($('#summarySyncText')) {
-      const multiSchoolCount = data.filter(t => t.organisations && t.organisations.length > 1).length;
       $('#summarySyncText').textContent = state.teachers.length
-        ? `${data.length} unique teachers shown${multiSchoolCount ? ` (${multiSchoolCount} serving multiple schools merged)` : ''}. Live from Google Sheet.`
+        ? `${data.length} school entries shown across 3 batches. Live from Google Sheet.`
         : 'Connect your Google Sheet in Admin Portal to view live analytics.';
     }
     if ($('#summaryBatchPills')) {
