@@ -3,7 +3,7 @@
 
   // Optional: Paste your deployed Google Apps Script Web App URL (/exec) below
   // so the portal connects automatically for all visitors without manual setup.
-  const DEFAULT_APPS_SCRIPT_URL = '';
+  const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzR4Le8tlEEj8R9HEUakk6_ciYl-zdD1RV9A7S1dNbWuYtbqBfqr-jzR8Bzl__UEgOv/exec';
 
   const STORAGE_KEYS = {
     SCRIPT_URL: 'ropar_portal_apps_script_url',
@@ -103,6 +103,7 @@
         organisation: origRow.organisation || origRow.school_name || '',
         contact: origRow.contact || origRow.mob_no || '',
         token: origRow.token || origRow.old_token || '',
+        status: origRow.status || 'In-service',
         track: origRow.track || (origRow.day1_status ? `Day 1: ${origRow.day1_status}` : 'ICT Training')
       });
       row.organisations = splitSchools(row.organisation);
