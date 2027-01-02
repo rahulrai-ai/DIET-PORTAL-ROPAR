@@ -228,10 +228,30 @@
 
         <div class="admin-grid">
           <div class="card">
-            <h3>Paste Google Sheet Apps Script URL &amp; Fetch List</h3>
+            <h3>1. Live Google Sheet Script URL</h3>
+            <p class="muted" style="margin-top:0;">Once saved &amp; pushed, this script URL stays live for all visitors.</p>
             <form id="quickFetchForm" class="admin-login-form" style="margin-top:8px;">
               <input type="url" id="quickSheetUrlInput" class="input" placeholder="Paste https://script.google.com/macros/s/.../exec URL here" />
-              <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Fetch List</button>
+              <button type="submit" class="btn btn-primary" style="white-space:nowrap;">Save &amp; Make Live</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>2. Site Customization Menu</h3>
+            <p class="muted" style="margin-top:0;">Easily customize portal title, subtitle, target count, or re-upload data if anything looks wrong.</p>
+            <form id="customMenuForm" class="stack-form" style="margin-top:10px;">
+              <div class="custom-form-grid">
+                <input type="text" id="customTitleInput" class="input" placeholder="Portal Title (e.g. TEACHERS TRAINING IN ICT...)" />
+                <input type="number" id="customTargetInput" class="input" placeholder="Target Count (e.g. 103)" min="1" />
+              </div>
+              <input type="text" id="customNoticeInput" class="input" placeholder="Subtitle / Notice (e.g. District Rupnagar (Ropar) • Capacity Building Programme)" />
+              <div class="admin-toolbar">
+                <button type="submit" class="btn btn-primary btn-sm">Apply &amp; Save Customization</button>
+                <label class="btn btn-outline btn-sm file-label" style="cursor:pointer;">
+                  Re-upload Sheet (CSV / TSV / JSON)
+                  <input type="file" id="reuploadFileInput" accept=".csv,.tsv,.txt,.json" hidden />
+                </label>
+              </div>
             </form>
           </div>
 

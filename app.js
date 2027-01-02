@@ -6,19 +6,11 @@
   const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzR4Le8tlEEj8R9HEUakk6_ciYl-zdD1RV9A7S1dNbWuYtbqBfqr-jzR8Bzl__UEgOv/exec';
 
   const STORAGE_KEYS = {
-    SCRIPT_URL: 'ropar_portal_apps_script_url',
-    DEFAULT_URL: 'ropar_portal_default_url'
+    SCRIPT_URL: 'ropar_portal_apps_script_url'
   };
 
-  if (localStorage.getItem(STORAGE_KEYS.DEFAULT_URL) !== DEFAULT_APPS_SCRIPT_URL) {
-    localStorage.setItem(STORAGE_KEYS.DEFAULT_URL, DEFAULT_APPS_SCRIPT_URL);
-    if (DEFAULT_APPS_SCRIPT_URL) {
-      localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, DEFAULT_APPS_SCRIPT_URL);
-    }
-  }
-
   const state = {
-    scriptUrl: localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || DEFAULT_APPS_SCRIPT_URL,
+    scriptUrl: DEFAULT_APPS_SCRIPT_URL || (typeof localStorage !== 'undefined' ? localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) : '') || '',
     adminPin: '',
     isAdmin: false,
     teachers: [],
@@ -160,14 +152,12 @@
 
       state.teachers = consolidateTeachers(json.teachers || []);
       if (json.settings) {
-        if (json.settings.PORTAL_TITLE && $('.inst-title-center h1')) {
-          $('.inst-title-center h1').textContent = json.settings.PORTAL_TITLE;
-        }
-        if (json.settings.PUBLIC_NOTICE && $('.inst-sub')) {
-          $('.inst-sub').textContent = json.settings.PUBLIC_NOTICE;
-        }
-        if (json.settings.TARGET_TEACHERS && $('.stat-pill-dark .stat-val')) {
-          $('.stat-pill-dark .stat-val').textContent = json.settings.TARGET_TEACHERS;
+        applyCustomSettings(json.settings);
+      }
+      if (typeof localStorage !== 'undefined') {
+        const localCustom = localStorage.getItem('ropar_portal_custom_settings');
+        if (localCustom) {
+          try { applyCustomSettings(JSON.parse(localCustom)); } catch {}
         }
       }
       if (pill) { pill.textContent = 'Live Google Sheet'; pill.className = 'status-pill live'; }
@@ -184,7 +174,24 @@
     }
   }
 
-  // --- Rendering ---
+  function applyCustomSettings(settings) {
+    if (!settings) return;
+    if (settings.PORTAL_TITLE && $('.inst-title-center h1')) {
+      $('.inst-title-center h1').textContent = settings.PORTAL_TITLE;
+    }
+    if (settings.PUBLIC_NOTICE && $('.inst-sub')) {
+      $('.inst-sub').textContent = settings.PUBLIC_NOTICE;
+    }
+    if (settings.TARGET_TEACHERS && $('.stat-pill-dark .stat-val')) {
+      $('.stat-pill-dark .stat-val').textContent = settings.TARGET_TEACHERS;
+    }
+  }
+
+  function syncCustomizationInputs() {
+    if ($('#customTitleInput')) $('#customTitleInput').value = $('.inst-title-center h1')?.textContent.trim() || '';
+    if ($('#customNoticeInput')) $('#customNoticeInput').value = $('.inst-sub')?.textContent.trim() || '';
+    if ($('#customTargetInput')) $('#customTargetInput').value = $('.stat-pill-dark .stat-val')?.textContent.trim() || '103';
+  }
   function renderAll() {
     renderKPIs();
     populateDirectoryFilters();
@@ -893,6 +900,13 @@
       state.scriptUrl = url;
       if (url) {
         localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, url);
+        if (isLocalHost && url.includes('/exec')) {
+          fetch('/api/set-default-url', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+          }).catch(() => {});
+        }
       } else {
         localStorage.removeItem(STORAGE_KEYS.SCRIPT_URL);
       }
@@ -930,7 +944,32 @@
       $('#adminLoginBox').classList.add('hidden');
       $('#adminWorkspace').classList.remove('hidden');
       await loadData();
+      syncCustomizationInputs();
       showToast('Admin unlocked');
+    });
+
+    $('#customMenuForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const settings = {
+        PORTAL_TITLE: $('#customTitleInput').value.trim(),
+        PUBLIC_NOTICE: $('#customNoticeInput').value.trim(),
+        TARGET_TEACHERS: $('#customTargetInput').value.trim() || '103'
+      };
+      applyCustomSettings(settings);
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('ropar_portal_custom_settings', JSON.stringify(settings));
+      }
+      if (state.scriptUrl) {
+        try {
+          const res = await postToScript({ pin: state.adminPin, action: 'updateSettings', settings });
+          if (res.ok) showToast('Customization saved to Google Sheet & applied live!');
+          else showToast('Applied locally (Sheet update: ' + (res.error || 'skipped') + ')');
+        } catch (err) {
+          showToast('Applied locally: ' + err.message);
+        }
+      } else {
+        showToast('Customization applied live!');
+      }
     });
 
     $('#adminLogoutBtn').addEventListener('click', () => {
@@ -974,7 +1013,7 @@
       }
     });
 
-    $('#importFileInput').addEventListener('change', (e) => {
+    function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -984,10 +1023,14 @@
         if (!records.length) return showToast('No valid rows found in file');
         state.teachers = consolidateTeachers(records);
         renderAll();
-        showToast(`Loaded ${records.length} teacher records!`);
+        showToast(`Loaded ${records.length} teacher records live!`);
       };
       reader.readAsText(file);
-    });
+      e.target.value = '';
+    }
+
+    $('#importFileInput').addEventListener('change', handleFileUpload);
+    $('#reuploadFileInput')?.addEventListener('change', handleFileUpload);
 
     $('#exportCsvBtn').addEventListener('click', () => {
       if (!state.teachers.length) return;

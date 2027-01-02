@@ -225,8 +225,19 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+
+.custom-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .custom-form-grid { grid-template-columns: 1fr; }
 }
 
 .panel-header-row {
@@ -434,8 +445,9 @@ body {
 /* Tables */
 .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-.data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-.data-table th { background: var(--surface-alt); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+.data-table th, .data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.data-table th { position: sticky; top: 0; z-index: 2; background: var(--surface-alt); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.data-table tbody tr:hover { background: #f8fafc; }
 
 /* Admin */
 .admin-login-card {

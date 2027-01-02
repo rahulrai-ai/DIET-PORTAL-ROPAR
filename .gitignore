@@ -5,6 +5,9 @@
 *.tsv
 ropar_teachers_sheet.*
 
+# Keep Google Apps Script backend & default PIN private (local only)
+appscript/
+
 # Local scratch / notes
 md
 *.log
