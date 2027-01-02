@@ -304,8 +304,7 @@
             <div class="muted">${escapeHtml(t.organisation || 'Ropar District School')}</div>
             <div class="teacher-tags">
               ${(t.organisations && t.organisations.length > 1) ? `<span class="tag" style="background:#dbeafe;color:#1e40af;">${t.organisations.length} Schools</span>` : ''}
-              ${t.track ? `<span class="tag">${escapeHtml(t.track)}</span>` : ''}
-              ${t.level ? `<span class="tag">${escapeHtml(t.level)}</span>` : ''}
+              ${t.highest_qual ? `<span class="tag">${escapeHtml(t.highest_qual)}</span>` : ''}
               ${t.batch_index ? `<span class="tag">${escapeHtml(t.batch_index)}</span>` : ''}
               <span class="badge-status ${isPending ? 'pending' : ''}">${escapeHtml(t.status || 'Active')}</span>
             </div>
@@ -343,36 +342,44 @@
       .filter(Boolean);
 
     const modalPhoto = normalizePhotoUrl(teacher.photo_url);
+    const locInfo = resolveTeacherLocation(teacher);
+    const day1Info = [teacher.day1_date, teacher.day1_status].filter(Boolean).join(': ') || '-';
+    const day2Info = [teacher.day2_date, teacher.day2_status].filter(Boolean).join(': ') || '-';
+
     $('#teacherModalBody').innerHTML = `
       <div class="teacher-top">
-        <div class="avatar">${modalPhoto ? `<img src="${escapeHtml(modalPhoto)}" alt="">` : escapeHtml(initials(teacher.name))}</div>
+        <div class="avatar" style="width:64px;height:64px;font-size:1.2rem;">${modalPhoto ? `<img src="${escapeHtml(modalPhoto)}" alt="">` : escapeHtml(initials(teacher.name))}</div>
         <div>
           <h3 style="margin:0">${escapeHtml((teacher.title ? teacher.title + ' ' : '') + (teacher.name || ''))}</h3>
           <div class="muted">${escapeHtml([teacher.designation, teacher.department, teacher.organisation].filter(Boolean).join(' • '))}</div>
+          ${teacher.highest_qual ? `<div style="margin-top:4px;"><span class="tag" style="background:#eff6ff;color:#1d4ed8;">${escapeHtml(teacher.highest_qual)}</span></div>` : ''}
         </div>
       </div>
 
       <div class="profile-section">
-        <h4>Cohort &amp; Assignment</h4>
+        <h4>Training Attendance &amp; Cohort</h4>
         <div class="kv-grid">
-          <div><strong>ID / Token:</strong> ${escapeHtml(teacher.id || '-')} / ${escapeHtml(teacher.token || '-')}</div>
-          <div><strong>Status:</strong> ${escapeHtml(teacher.status || '-')}</div>
-          <div><strong>School(s):</strong> ${escapeHtml((teacher.organisations && teacher.organisations.length ? teacher.organisations.join(', ') : teacher.organisation) || '-')}</div>
-          <div><strong>Track / Level:</strong> ${escapeHtml(teacher.track || '-')} (${escapeHtml(teacher.level || '-')})</div>
+          <div><strong>ID / Sr. No.:</strong> ${escapeHtml(teacher.id || '-')} ${teacher.sr_no ? `(Sr. ${escapeHtml(teacher.sr_no)})` : ''}</div>
           <div><strong>Batch:</strong> ${escapeHtml(teacher.batch_index || '-')}</div>
+          <div><strong>Day 1 Attendance:</strong> ${escapeHtml(day1Info)}</div>
+          <div><strong>Day 2 Attendance:</strong> ${escapeHtml(day2Info)}</div>
+          <div><strong>Status:</strong> ${escapeHtml(teacher.status || '-')}</div>
           <div><strong>Resource Centre:</strong> ${escapeHtml(teacher.resource_centre || '-')}</div>
-          <div><strong>Course Dates:</strong> ${escapeHtml(teacher.course_start_date || '-')} to ${escapeHtml(teacher.course_end_date || '-')}</div>
+          ${(teacher.course_start_date || teacher.course_end_date) ? `<div><strong>Course Dates:</strong> ${escapeHtml(teacher.course_start_date || '-')} to ${escapeHtml(teacher.course_end_date || '-')}</div>` : ''}
         </div>
       </div>
 
       <div class="profile-section">
-        <h4>Institution &amp; Qualifications</h4>
+        <h4>Academic &amp; School Profile</h4>
         <div class="kv-grid">
-          <div><strong>Highest Qual:</strong> ${escapeHtml(teacher.highest_qual || '-')}</div>
+          <div><strong>School(s):</strong> ${escapeHtml((teacher.organisations && teacher.organisations.length ? teacher.organisations.join(', ') : teacher.organisation) || '-')}</div>
+          <div><strong>Block:</strong> ${escapeHtml(locInfo.block)}</div>
+          <div><strong>Highest Qualification:</strong> ${escapeHtml(teacher.highest_qual || '-')}</div>
+          <div><strong>Designation / Dept:</strong> ${escapeHtml([teacher.designation, teacher.department].filter(Boolean).join(' • ') || '-')}</div>
           <div><strong>District / State:</strong> ${escapeHtml(teacher.district || 'Rupnagar')}, ${escapeHtml(teacher.native_state || 'Punjab')}</div>
           ${state.isAdmin ? `<div><strong>Email:</strong> ${escapeHtml(teacher.institute_email || teacher.email || '-')}</div>` : ''}
           ${state.isAdmin ? `<div><strong>Mobile:</strong> ${escapeHtml(teacher.mob_no || teacher.contact || '-')}</div>` : ''}
-          <div><strong>Institute Address:</strong> ${escapeHtml(teacher.institute_address || '-')}</div>
+          ${teacher.institute_address ? `<div><strong>Institute Address:</strong> ${escapeHtml(teacher.institute_address)}</div>` : ''}
         </div>
       </div>
 
